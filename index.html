@@ -245,9 +245,8 @@ function renderList(){
   const pill=document.createElement('span');pill.className='pill';pill.textContent='Disponível';
   const date=document.createElement('span');date.textContent='Adicionada: '+formatDate(v?.createdAt);meta.append(pill,date);main.append(code,meta);
   const actions=document.createElement('div');actions.className='row-actions';
-  const copy=document.createElement('button');copy.className='icon-btn';copy.type='button';copy.title='Copiar Key';copy.setAttribute('aria-label','Copiar Key '+String(v?.key??id));copy.textContent='▢';copy.onclick=async()=>{try{await navigator.clipboard.writeText(String(v?.key??id));statusMsg('Key copiada para a área de transferência.','success');}catch(e){statusMsg('Não foi possível copiar automaticamente. Selecione o código e copie manualmente.','error');}};
   const del=document.createElement('button');del.className='icon-btn delete';del.type='button';del.title='Remover Key';del.setAttribute('aria-label','Remover Key '+String(v?.key??id));del.textContent='×';del.onclick=async()=>{if(!confirm('Remover esta Key do Firebase? Esta ação não pode ser desfeita.'))return;del.disabled=true;try{await remove(ref(db,'keys/'+id));statusMsg('Key removida do Firebase. A lista foi sincronizada.','success');}catch(e){statusMsg('Erro ao remover a Key: '+e.message,'error');}finally{del.disabled=false;}};
-  actions.append(copy,del);row.append(symbol,main,actions);box.append(row);
+  actions.append(del);row.append(symbol,main,actions);box.append(row);
  }
  $('#loadMore').hidden=displayed>=entries.length;
  $('#removeAll').disabled=Object.keys(keyData).length===0;
