@@ -1,0 +1,272 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="icon" type="image/jpeg" href="./goldcheats-logo.jpg">
+<meta name="theme-color" content="#100c05">
+<title>Goldcheats — Painel Administrativo</title>
+<style>
+:root{color-scheme:dark;--bg:#090a0f;--panel:#11131b;--panel2:#151823;--line:#292d3b;--text:#f5f6fa;--muted:#969bad;--orange:#ff8a1f;--orange2:#ffb34d;--green:#43d9a3;--red:#ff6b6b;--radius:20px;--shadow:0 24px 70px #0006}
+*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;min-height:100vh;color:var(--text);font:14px/1.5 Inter,ui-sans-serif,system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;background:radial-gradient(ellipse at 12% -10%,#40200e66,transparent 34%),radial-gradient(ellipse at 95% 5%,#2017444d,transparent 30%),var(--bg)}
+button,input,textarea,select{font:inherit}button{cursor:pointer;transition:transform .16s ease,border-color .16s ease,background .16s ease,opacity .16s ease}button:active{transform:translateY(1px)}button:disabled{opacity:.55;cursor:wait}
+.shell{width:min(1320px,100%);margin:auto;padding:26px clamp(14px,3vw,34px) 40px}.topbar{display:flex;align-items:center;justify-content:space-between;gap:18px;padding:6px 0 28px;border-bottom:1px solid #ffffff0d}.brand{display:flex;align-items:center;gap:12px;min-width:0}.brand-mark{width:46px;height:46px;display:grid;place-items:center;border-radius:15px;background:linear-gradient(145deg,#ffb84d,#ff791b 68%,#d84b10);color:#1b0d03;font-size:15px;font-weight:1000;letter-spacing:-1px;box-shadow:0 8px 30px #ff791b26,inset 0 1px #fff8}.brand-name{font-size:15px;font-weight:950;letter-spacing:1.7px}.brand-sub{font-size:11px;color:var(--muted);letter-spacing:1.5px;text-transform:uppercase;margin-top:2px}.top-actions{display:flex;align-items:center;gap:10px}.connection{display:inline-flex;align-items:center;gap:8px;border:1px solid #23493f;background:#10231f;color:#a5f3d8;border-radius:999px;padding:9px 13px;font-size:12px;font-weight:750;white-space:nowrap}.connection-dot{width:7px;height:7px;border-radius:50%;background:var(--green);box-shadow:0 0 12px #43d9a388}.connection.offline{background:#2a1918;border-color:#5a2c2c;color:#ffb4b4}.connection.offline .connection-dot{background:var(--red);box-shadow:0 0 12px #ff6b6b88}
+.hero{display:flex;align-items:flex-end;justify-content:space-between;gap:24px;padding:32px 0 23px}.eyebrow{display:flex;align-items:center;gap:8px;color:var(--orange2);font-size:11px;font-weight:900;letter-spacing:2px;text-transform:uppercase}.eyebrow-mark{width:24px;height:2px;background:var(--orange);box-shadow:0 0 12px #ff8a1f88}.hero h1{font-size:clamp(30px,4.5vw,45px);line-height:1.05;letter-spacing:-1.7px;margin:11px 0 10px}.hero h1 span{color:var(--orange2)}.hero p{max-width:650px;margin:0;color:var(--muted);font-size:14px}.hero-chip{flex-shrink:0;display:flex;align-items:center;gap:9px;border:1px solid #383040;background:linear-gradient(135deg,#1a1722,#11131b);padding:12px 15px;border-radius:14px;color:#d8c9ff;font-size:12px;font-weight:750}.hero-chip svg{width:17px;height:17px;color:#c4a7ff}
+.stats{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;margin:0 0 18px}.stat{position:relative;overflow:hidden;padding:20px;border:1px solid var(--line);border-radius:var(--radius);background:linear-gradient(145deg,#171a25,#10121a 78%);box-shadow:0 10px 35px #0002;min-width:0}.stat:after{content:"";position:absolute;right:-25px;top:-35px;width:110px;height:110px;border-radius:50%;background:var(--glow,#ff8a1f);opacity:.07;filter:blur(2px)}.stat-head{display:flex;align-items:center;justify-content:space-between;gap:12px;color:var(--muted);font-size:12px;font-weight:750}.stat-icon{width:36px;height:36px;display:grid;place-items:center;border-radius:12px;background:#ff8a1f16;color:var(--orange2);font-size:17px}.stat-value{font-size:clamp(27px,3vw,35px);font-weight:900;letter-spacing:-1px;margin-top:13px;line-height:1.05}.stat-foot{color:#777e91;font-size:11px;margin-top:8px}.stat:nth-child(2) .stat-icon{background:#a58cff18;color:#c0adff}.stat:nth-child(3) .stat-icon{background:#43d9a316;color:var(--green)}
+.work-grid{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(300px,.85fr);gap:16px;margin-bottom:16px}.card{min-width:0;border:1px solid var(--line);border-radius:var(--radius);background:linear-gradient(155deg,#151822,#101219 80%);box-shadow:0 12px 40px #0002;padding:clamp(17px,2.2vw,24px)}.card-head{display:flex;align-items:flex-start;justify-content:space-between;gap:15px;margin-bottom:19px}.card-title{margin:0;font-size:16px;font-weight:850;letter-spacing:-.25px}.card-description{margin:5px 0 0;color:var(--muted);font-size:12px;line-height:1.6}.step-tag{display:inline-flex;align-items:center;justify-content:center;flex-shrink:0;width:31px;height:31px;border:1px solid #5a3824;background:#2a1b12;border-radius:10px;color:var(--orange2);font-size:12px;font-weight:900}
+label{display:block;color:#c8ccda;font-size:12px;font-weight:750;margin:0 0 8px}.field{width:100%;min-width:0;background:#0b0d13;color:var(--text);border:1px solid #343849;border-radius:12px;padding:12px 14px;outline:none;transition:border-color .16s,box-shadow .16s}.field::placeholder{color:#626879}.field:focus{border-color:#b76b2b;box-shadow:0 0 0 3px #ff8a1f17}.field-row{display:flex;gap:9px;align-items:stretch}.field-row .field{flex:1}.textarea{resize:vertical;min-height:118px;line-height:1.65}.spaced{margin-top:16px}.btn{display:inline-flex;align-items:center;justify-content:center;gap:9px;border:1px solid transparent;border-radius:12px;padding:11px 15px;font-size:12px;font-weight:850;white-space:nowrap}.btn-primary{color:#211005;background:linear-gradient(110deg,#ffc15e,#ff8a1f 75%,#ff7519);box-shadow:0 7px 22px #ff8a1f20,inset 0 1px #fff9}.btn-primary:hover{filter:brightness(1.07)}.btn-quiet{color:#e4e6ef;background:#1c202b;border-color:#353949}.btn-quiet:hover{background:#242936;border-color:#50566a}.btn-danger{color:#ffb1b1;background:#301819;border-color:#6b2c31}.btn-danger:hover{background:#401d20}.btn svg{width:15px;height:15px;flex-shrink:0}.btn-wide{width:100%;margin-top:12px;min-height:45px}.helper{display:flex;align-items:flex-start;gap:9px;margin:12px 0 0;color:#858b9c;font-size:11px;line-height:1.6}.helper b{color:#c4c9d8}.helper-mark{color:var(--orange2);font-size:14px;line-height:1.2}
+.upload-box{display:flex;align-items:center;gap:12px;padding:13px;border:1px dashed #45495b;border-radius:13px;background:#0d0f16;cursor:pointer}.upload-box:hover{border-color:#a45d2b;background:#17130f}.upload-icon{display:grid;place-items:center;width:40px;height:40px;flex-shrink:0;border-radius:12px;background:#ff8a1f16;color:var(--orange2);font-size:19px}.upload-copy{min-width:0;flex:1}.upload-copy strong{display:block;font-size:12px}.upload-copy span{display:block;color:var(--muted);font-size:11px;margin-top:3px;overflow-wrap:anywhere}.upload-box input{display:none}.import-actions{display:flex;gap:9px;flex-wrap:wrap;margin-top:12px}.import-actions .btn{flex:1}.notice{margin-top:14px;border:1px solid #49351e;background:#201a12;border-radius:12px;padding:12px 13px;color:#c4b7a3;font-size:11px;line-height:1.6}.notice strong{color:#ffbf78}
+.list-card{padding:0;overflow:hidden}.list-head{padding:23px clamp(17px,2.2vw,24px) 18px;border-bottom:1px solid #ffffff0b}.list-title-line{display:flex;align-items:center;justify-content:space-between;gap:14px}.list-title-line .card-head{margin:0}.live-tag{display:inline-flex;align-items:center;gap:7px;color:#9be9cc;font-size:10px;font-weight:850;letter-spacing:1.1px;text-transform:uppercase;white-space:nowrap}.live-tag:before{content:"";width:6px;height:6px;border-radius:50%;background:var(--green);box-shadow:0 0 9px #43d9a388}.list-tools{display:flex;align-items:center;gap:10px;margin-top:18px}.search-wrap{position:relative;flex:1;min-width:130px}.search-wrap .search-icon{position:absolute;left:13px;top:50%;transform:translateY(-50%);color:#7e8497;font-size:17px;pointer-events:none}.search-wrap input{padding-left:40px}.availability-filter{display:inline-flex;align-items:center;gap:8px;white-space:nowrap;border:1px solid #245340;background:#10251f;color:#9be9cc;border-radius:12px;padding:11px 13px;font-size:12px;font-weight:800}.availability-filter:before{content:"";width:7px;height:7px;border-radius:50%;background:var(--green);box-shadow:0 0 10px #43d9a388}.list-info{padding:12px clamp(17px,2.2vw,24px);font-size:11px;color:#9298aa;background:#11131b}.key-list{padding:0 clamp(17px,2.2vw,24px)}.key-row{display:flex;align-items:center;gap:13px;padding:14px 0;border-bottom:1px solid #ffffff0c;min-width:0}.key-row:last-child{border-bottom:0}.key-symbol{width:38px;height:38px;display:grid;place-items:center;flex-shrink:0;border-radius:12px;border:1px solid #4c3624;background:#21180f;color:var(--orange2);font-size:17px}.key-main{flex:1;min-width:0}.key-code{font-size:12px;font-weight:800;overflow-wrap:anywhere;color:#f1f2f7}.key-meta{display:flex;align-items:center;gap:8px;flex-wrap:wrap;color:#858b9d;font-size:10px;margin-top:5px}.pill{display:inline-flex;align-items:center;gap:6px;border:1px solid #245340;background:#10251f;color:#8de8c6;border-radius:999px;padding:4px 8px;font-size:10px;font-weight:800}.pill:before{content:"";width:5px;height:5px;border-radius:50%;background:currentColor}.pill.used{border-color:#57402b;background:#251b12;color:#f4bd7d}.row-actions{display:flex;align-items:center;gap:7px;flex-shrink:0}.icon-btn{width:35px;height:35px;display:grid;place-items:center;border:1px solid #343849;border-radius:10px;background:#1b1e29;color:#c7cbd8;font-size:14px}.icon-btn:hover{border-color:#777e91;background:#242936}.icon-btn.delete{color:#ff9696;background:#251719;border-color:#542b30}.icon-btn.delete:hover{background:#3a1b20;border-color:#8b3c42}.empty-state{padding:40px 15px;text-align:center;color:#8b91a3}.empty-state strong{display:block;color:#dce0eb;font-size:13px;margin-bottom:5px}.empty-icon{font-size:26px;color:#686f83;margin-bottom:9px}.list-footer{display:flex;align-items:center;justify-content:center;padding:15px;border-top:1px solid #ffffff0b}.list-footer .btn{min-width:180px}.status{margin:16px 0 0;padding:12px 14px;border:1px solid #33394a;border-radius:12px;background:#11141d;color:#c8cedd;font-size:12px;white-space:pre-wrap;overflow-wrap:anywhere;display:none}.status.show{display:block}.status.success{border-color:#245340;background:#10211c;color:#9ce8cb}.status.error{border-color:#643139;background:#241518;color:#ffb0b0}.security-note{display:flex;gap:10px;align-items:flex-start;margin-top:18px;padding:13px 15px;border:1px solid #493a25;border-radius:13px;background:#19160f;color:#b6aa95;font-size:11px;line-height:1.6}.security-note strong{color:#f3c27f}.security-icon{font-size:16px;color:#e9ad5f;line-height:1.2}.footer{display:flex;justify-content:space-between;gap:15px;flex-wrap:wrap;margin-top:22px;padding-top:17px;border-top:1px solid #ffffff0c;color:#62697b;font-size:10px;letter-spacing:.5px}.footer b{color:#a2a7b6}
+@media(max-width:850px){.work-grid{grid-template-columns:1fr}.hero{align-items:flex-start;flex-direction:column}.hero-chip{margin-top:2px}.stats{gap:10px}.stat{padding:16px}.topbar{padding-bottom:21px}}
+@media(max-width:560px){.shell{padding:14px 12px 28px}.topbar{align-items:flex-start}.brand-mark{width:41px;height:41px;border-radius:13px}.brand-name{font-size:13px;letter-spacing:1.1px}.brand-sub{font-size:9px;letter-spacing:1px}.top-actions{gap:0}.connection{padding:8px 10px;font-size:10px}.hero{padding:25px 0 18px;gap:14px}.hero h1{font-size:32px}.hero p{font-size:12px}.hero-chip{font-size:11px}.stats{grid-template-columns:1fr 1fr}.stat:last-child{grid-column:1/-1}.stat-value{font-size:28px}.card{padding:16px;border-radius:16px}.list-card{padding:0}.list-head{padding:17px 14px 14px}.list-title-line{align-items:flex-start}.list-title-line .card-title{font-size:14px}.live-tag{font-size:9px;letter-spacing:.4px}.list-tools{flex-direction:column;align-items:stretch;gap:8px}.select{width:100%}.key-list{padding:0 13px}.key-row{gap:9px}.key-symbol{width:32px;height:32px;border-radius:10px;font-size:14px}.key-code{font-size:11px}.row-actions{gap:5px}.icon-btn{width:31px;height:31px}.import-actions{display:grid;grid-template-columns:1fr 1fr}.import-actions .btn{white-space:normal;padding:10px 8px}.field-row{flex-direction:column}.field-row .btn{width:100%}.footer{font-size:9px}.security-note{font-size:10px}}
+@media(prefers-reduced-motion:reduce){*{scroll-behavior:auto!important;transition:none!important}}
+
+/* GOLDCHEATS — identidade premium em preto, ouro e champagne. */
+:root{
+ color-scheme:dark;
+ --bg:#080704;--panel:#100e09;--panel2:#17130b;--line:#493718;
+ --text:#fff8e9;--muted:#b6a98c;--orange:#d69e35;--orange2:#ffe3a0;
+ --green:#d9b45e;--red:#e27b72;--radius:18px;--shadow:0 24px 70px #000b
+}
+html{background:var(--bg)}
+body{
+ color:var(--text);
+ background:
+  radial-gradient(ellipse at 8% -12%,#a66b1e35,transparent 34%),
+  radial-gradient(ellipse at 96% 3%,#75501926,transparent 30%),
+  radial-gradient(ellipse at 50% 100%,#5a3a1018,transparent 48%),var(--bg)
+}
+.shell{width:min(1360px,100%);padding-top:22px}
+.topbar{border-bottom:1px solid #a77a303d;padding-bottom:20px}
+.brand{gap:15px}
+.brand-logo{display:block;width:clamp(76px,9vw,108px);height:auto;aspect-ratio:1;object-fit:cover;border:1px solid #b88b3b;border-radius:18px;box-shadow:0 0 28px #d59a2d25}
+.brand-copy{min-width:0;border-left:1px solid #8b672d;padding-left:16px}
+.brand-name{font-size:14px;letter-spacing:2.2px;color:#ffe0a0;text-shadow:0 0 18px #d99f3c35}
+.brand-sub{letter-spacing:1px;color:#b7a47f}
+.connection{border-color:#765a28;background:#1b160b;color:#f6d993;border-radius:999px}
+.connection-dot{background:#e4bb62;box-shadow:0 0 11px #e4bb6288}
+.connection.offline{background:#21130e;border-color:#704137;color:#f0b0a6}
+.connection.offline .connection-dot{background:var(--red);box-shadow:0 0 10px #e27b7288}
+.hero{padding-top:30px}
+.eyebrow{color:#e8c477}
+.eyebrow-mark{background:linear-gradient(90deg,#8c5e1c,#ffe5a1);box-shadow:0 0 14px #d59a3c88}
+.hero h1 span{color:#f4cc77;text-shadow:0 0 24px #d69e3533}
+.hero-chip{background:linear-gradient(135deg,#211909,#100e09);border-color:#705326;border-radius:14px;color:#f1d99e;box-shadow:inset 0 1px #fff2}
+.hero-chip svg{color:#f2ca73}
+.stat,.card{background:linear-gradient(145deg,#171208,#0d0b07 78%);border:1px solid #4b391b;border-radius:var(--radius);box-shadow:0 14px 42px #0007,inset 0 1px #ffffff08}
+.stat:after{background:var(--glow,#d8a744);opacity:.12;filter:blur(8px)}
+.stat-icon{background:#d6a34418;color:#f2ca73;border:1px solid #9b712c45;border-radius:12px}
+.stat:nth-child(2) .stat-icon,.stat:nth-child(3) .stat-icon{background:#d6a34418;color:#f2ca73}
+.step-tag{border-color:#8a642b;background:#241a0b;color:#f7d78e;border-radius:10px}
+label{color:#e5d6b5}
+.field{background:#080704;border-color:#5a4727;border-radius:12px;color:#fff8e9}
+.field::placeholder{color:#887b61}
+.field:focus{border-color:#e1b65c;box-shadow:0 0 0 3px #d69e3522}
+.btn{border-radius:11px}
+.btn-primary{background:linear-gradient(112deg,#ffe5a1 0%,#d9a13d 52%,#98651c 100%);color:#1b1204;border:1px solid #f4d48b;box-shadow:0 8px 24px #bd852c2b,inset 0 1px #fff9}
+.btn-primary:hover{filter:brightness(1.1)}
+.btn-quiet{background:linear-gradient(145deg,#211a0e,#141006);border-color:#60491f;color:#f0dfb8}
+.btn-quiet:hover{background:#2a200f;border-color:#b18439}
+.btn-danger{color:#f0b2a8;background:#27120e;border-color:#754037}
+.btn-danger:hover{background:#351710;border-color:#a75a4d}
+.helper{color:#aa9c80}
+.helper b{color:#f0d99f}
+.helper-mark{color:#f0ca78}
+.upload-box{background:#0a0805;border-color:#71582b;border-radius:14px}
+.upload-box:hover{border-color:#e0b65f;background:#171107}
+.upload-icon{background:#d6a3441c;color:#f3ce7d;border:1px solid #8d682c55;border-radius:11px}
+.notice{background:linear-gradient(110deg,#241a0b,#110d07);border-color:#765624;color:#d4c39f;border-radius:12px}
+.notice strong{color:#ffe0a0}
+.list-head{border-bottom-color:#4b391b}
+.live-tag{color:#f1d18a}
+.live-tag:before{background:#e4bb62;box-shadow:0 0 10px #e4bb6288}
+.availability-filter{background:#1c160a;border-color:#765a28;color:#f0d18b;border-radius:11px}
+.availability-filter:before{background:#e4bb62;box-shadow:0 0 10px #e4bb6288}
+.list-info{background:#151006;color:#bcae8f}
+.key-row{border-bottom-color:#3b2d17}
+.key-symbol{background:#211807;border-color:#76582a;color:#f4cf7c;border-radius:11px}
+.key-code{color:#fff4d8}
+.key-meta{color:#aa9b7e}
+.pill{background:#211908;border-color:#775b2c;color:#f1d28b;border-radius:999px}
+.pill.used{background:#2b2110;border-color:#8a6a32;color:#d8bd85}
+.icon-btn{background:#1b160c;border-color:#5a4727;color:#f1dfb8;border-radius:10px}
+.icon-btn:hover{background:#2b210f;border-color:#b18439}
+.icon-btn.delete{color:#e6a49a;background:#26130f;border-color:#704037}
+.icon-btn.delete:hover{background:#351811;border-color:#a75a4d}
+.empty-state{color:#aa9c80}
+.empty-state strong{color:#f5e6c5}
+.empty-icon{color:#d4b36e}
+.status{background:#171107;border-color:#705326;color:#f2d99e;border-radius:12px}
+.status.success{border-color:#a17b37;background:#211908;color:#ffe6a8}
+.status.error{border-color:#875044;background:#25120e;color:#f0b8ad}
+.security-note{background:#1b150b!important;border-color:#765a2b!important;color:#cbbb98!important;border-radius:12px!important}
+.security-note strong,.security-icon{color:#f3d38a!important}
+.footer{border-top:1px solid #493718;color:#a59678}
+.footer b{color:#f3d18a}
+.fixed-toggle{color:#e6d4ac}
+.fixed-toggle input{accent-color:#d9a13d}
+.fixed-state{border-color:#5e4926;background:#171107;color:#c8b894;border-radius:11px}
+.fixed-state.active{border-color:#b88a3b;color:#ffe3a0;background:#211807}
+@media(max-width:560px){
+ .brand{gap:10px}.brand-logo{width:76px;border-radius:13px}
+ .brand-copy{padding-left:10px}.brand-name{font-size:10px;letter-spacing:1.2px}
+ .brand-sub{font-size:8px;letter-spacing:.4px}
+ .topbar{align-items:center}.connection{padding:8px 9px;font-size:10px}
+ .hero-chip{padding:9px 10px;font-size:10px}
+}
+</style>
+</head>
+<body>
+<div class="shell">
+<header class="topbar">
+  <div class="brand"><img class="brand-logo" src="./goldcheats-logo.jpg" alt="Goldcheats"><div class="brand-copy"><div class="brand-name">PAINEL GOLDCHEATS</div><div class="brand-sub">Central de gerenciamento de Keys</div></div></div>
+  <div class="top-actions"><div class="connection" id="connectionBadge"><span class="connection-dot"></span><span id="connectionText">Conectando ao Firebase</span></div></div>
+</header>
+<section class="hero">
+  <div><div class="eyebrow"><span class="eyebrow-mark"></span> PAINEL ADMINISTRATIVO</div><h1>Central de <span>Keys.</span></h1><p>Gerencie seu estoque de Keys, configure o link de resgate e acompanhe as alterações em tempo real, em uma única tela.</p></div>
+  <div class="hero-chip"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M12 3 19 6v5c0 4.5-3 7.5-7 10-4-2.5-7-5.5-7-10V6l7-3Z"/><path d="m9 12 2 2 4-4"/></svg> Sincronização em tempo real</div>
+</section>
+<section class="stats" aria-label="Resumo das Keys">
+  <article class="stat" style="--glow:#d8a744"><div class="stat-head"><span>Keys disponíveis</span><span class="stat-icon">◇</span></div><div class="stat-value" id="available">—</div><div class="stat-foot" id="availableFoot">Prontas para serem resgatadas</div></article>
+  <article class="stat" style="--glow:#b7832e"><div class="stat-head"><span>Keys não disponíveis</span><span class="stat-icon">▤</span></div><div class="stat-value" id="total">—</div><div class="stat-foot">Ocultas da lista de estoque</div></article>
+  <article class="stat" style="--glow:#f1cf7a"><div class="stat-head"><span>Atualização</span><span class="stat-icon">↻</span></div><div class="stat-value" style="font-size:25px" id="syncState">Ao vivo</div><div class="stat-foot">A lista acompanha o banco automaticamente</div></article>
+</section>
+<div class="work-grid">
+  <section class="card">
+    <div class="card-head"><div><h2 class="card-title">Importar Keys em lote</h2><p class="card-description">Adicione várias Keys de uma vez por arquivo TXT ou colando uma Key por linha.</p></div><span class="step-tag">01</span></div>
+    <label class="upload-box" for="txtFile"><span class="upload-icon">↑</span><span class="upload-copy"><strong>Selecionar arquivo TXT</strong><span id="fileName">Clique para escolher um arquivo .txt</span></span><input id="txtFile" type="file" accept=".txt,text/plain"></label>
+    <div class="spaced"><label for="keysInput">Keys para importar</label><textarea class="field textarea" id="keysInput" rows="5" placeholder="Cole uma Key por linha&#10;KEY-001&#10;KEY-002&#10;KEY-003"></textarea></div>
+    <div class="import-actions"><button class="btn btn-primary" id="addKeys"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg> Importar Keys</button><button class="btn btn-quiet" id="clearInput">Limpar campos</button></div>
+    <p class="helper"><span class="helper-mark">✦</span><span>Linhas vazias e duplicadas são ignoradas. A importação verifica os registros existentes e envia as novas Keys em lote.</span></p>
+  </section>
+  <section class="card">
+    <div class="card-head"><div><h2 class="card-title">Link de resgate</h2><p class="card-description">Este é o endereço aberto pelo botão principal do site público.</p></div><span class="step-tag">02</span></div>
+    <label for="shortener">URL do Alpha Rede</label>
+    <div class="field-row"><input class="field" id="shortener" type="url" placeholder="https://..." autocomplete="url"><button class="btn btn-primary" id="saveLink">Salvar link</button></div>
+    <p class="helper"><span class="helper-mark">↳</span><span>Use um endereço completo começando com <b>https://</b> ou <b>http://</b>. O site público consulta este valor diretamente no Firebase.</span></p>
+    <div class="notice"><strong>Importante:</strong> confirme se o encurtador aceita o parâmetro de retorno para que o site entregue a Key após a conclusão do fluxo.</div>
+  </section>
+</div>
+<section class="card fixed-card">
+  <div class="card-head"><div><h2 class="card-title">Key fixa</h2><p class="card-description">Configure uma Key para ser entregue a todos os usuários, sem consumir o estoque normal.</p></div><span class="step-tag">03</span></div>
+  <label for="fixedKeyInput">Key que será entregue</label>
+  <div class="field-row"><input class="field" id="fixedKeyInput" type="text" placeholder="Digite ou cole a Key fixa" autocomplete="off"><button class="btn btn-primary" id="saveFixedKey">Salvar configuração</button></div>
+  <label class="fixed-toggle" for="fixedEnabled"><input id="fixedEnabled" type="checkbox"> Ativar entrega da Key fixa</label>
+  <p class="helper"><span class="helper-mark">✦</span><span>Ativada: todos os resgates recebem exatamente a mesma Key e a disponibilidade aparece como infinita. Desativada: o sistema volta a entregar Keys do estoque, uma por usuário.</span></p>
+  <div class="fixed-state" id="fixedModeState">Carregando configuração da Key fixa...</div>
+</section>
+<section class="card list-card">
+  <div class="list-head">
+    <div class="list-title-line"><div class="card-head"><div><h2 class="card-title">Estoque de Keys</h2><p class="card-description">A lista é atualizada automaticamente sempre que o Firebase muda.</p></div></div><span class="live-tag">Live sync</span></div>
+    <div class="list-tools"><div class="search-wrap"><span class="search-icon" aria-hidden="true">⌕</span><input class="field" id="search" aria-label="Buscar Keys disponíveis" placeholder="Buscar entre as Keys disponíveis..."></div><span class="availability-filter">Somente disponíveis</span><button class="btn btn-quiet" id="refresh"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M20 7v5h-5M4 17v-5h5"/><path d="M5.6 9A7 7 0 0 1 18 6l2 6M4 12l2 6a7 7 0 0 0 12.4-3"/></svg> Atualizar</button></div>
+  </div>
+  <div class="list-info" id="listInfo">Conectando e carregando Keys...</div>
+  <div class="key-list" id="keyList" aria-live="polite"></div>
+  <div class="list-footer"><button class="btn btn-quiet" id="loadMore" hidden>Mostrar mais Keys ↓</button></div>
+</section>
+<div style="display:flex;justify-content:flex-end;margin-top:14px"><button class="btn btn-danger" id="removeAll"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M4 7h16M10 11v6M14 11v6M5 7l1 14h12l1-14M9 7V4h6v3"/></svg> Remover todas as Keys</button></div>
+<div id="status" class="status" role="status" aria-live="polite"></div>
+<div class="security-note"><span class="security-icon">⚠</span><span><strong>Nota de segurança:</strong> este projeto está configurado sem login administrativo. As regras atuais do Firebase permitem escrita pública; para uso real, proteja o painel e o banco com autenticação e regras apropriadas antes de publicar.</span></div>
+<footer class="footer"><span>© <span id="year"></span> <b>GOLDCHEATS</b></span><span>GOLDCHEATS · PAINEL ADMINISTRATIVO</span></footer>
+</div>
+<script type="module">
+import {initializeApp} from "https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js";
+import {getDatabase,ref,onValue,set,update,remove,get} from "https://www.gstatic.com/firebasejs/10.12.2/firebase-database.js";
+import {firebaseConfig} from "./firebase-config.js";
+const app=initializeApp(firebaseConfig),db=getDatabase(app);
+const $=s=>document.querySelector(s);
+let keyData={},displayed=100,hasLoaded=false,fixedKeyConfig=null;
+const PAGE=100;
+const isAvailable=v=>Boolean(v)&&v.status!=='redeemed'&&v.redeemed!==true;
+function fixedModeActive(config=fixedKeyConfig){return config?.enabled===true&&String(config?.key||'').trim().length>0;}
+function renderFixedModeState(){const active=fixedModeActive();const box=$('#fixedModeState');box.textContent=active?'Key fixa ATIVA: todos os resgates recebem a mesma Key. Disponibilidade infinita.':'Key fixa desativada. O resgate utiliza o estoque normal.';box.classList.toggle('active',active);}
+function keyId(value){return String(value).replace(/[.#$\[\]\/]/g,'_')||'_';}
+function statusMsg(message,type='info'){
+ const box=$('#status');box.textContent=message;box.className='status show'+(type==='success'?' success':type==='error'?' error':'');
+}
+function clearStatus(){const box=$('#status');box.textContent='';box.className='status';}
+function formatDate(value){if(!value)return 'Data não informada';const date=new Date(Number(value));if(Number.isNaN(date.getTime()))return 'Data não informada';return date.toLocaleString('pt-BR',{dateStyle:'short',timeStyle:'short'});}
+function setConnection(connected){const badge=$('#connectionBadge');badge.classList.toggle('offline',!connected);$('#connectionText').textContent=connected?'Firebase conectado':'Sem conexão';$('#syncState').textContent=connected?'Ao vivo':'Offline';$('#syncState').style.color=connected?'var(--green)':'var(--red)';}
+onValue(ref(db,'.info/connected'),snap=>setConnection(snap.val()===true),()=>setConnection(false));
+async function loadLink(){try{const s=await get(ref(db,'settings/shortenerUrl'));$('#shortener').value=s.val()||'';}catch(e){statusMsg('Não foi possível ler o link: '+e.message,'error');}}
+onValue(ref(db,'settings/fixedKey'),snap=>{fixedKeyConfig=snap.val()||null;$('#fixedKeyInput').value=String(fixedKeyConfig?.key||'');$('#fixedEnabled').checked=fixedKeyConfig?.enabled===true;renderFixedModeState();renderList();},e=>statusMsg('Não foi possível carregar a configuração da Key fixa: '+e.message,'error'));
+$('#saveFixedKey').onclick=async()=>{
+ const key=$('#fixedKeyInput').value.trim();
+ const enabled=$('#fixedEnabled').checked;
+ if(enabled&&!key){statusMsg('Informe a Key fixa antes de ativar essa opção.','error');return;}
+ const btn=$('#saveFixedKey');btn.disabled=true;
+ try{await set(ref(db,'settings/fixedKey'),{key,enabled,updatedAt:Date.now()});statusMsg(enabled?'Key fixa ativada. Todos receberão essa mesma Key.':'Configuração salva. O resgate usará o estoque normal.','success');}
+ catch(e){statusMsg('Erro ao salvar a Key fixa: '+e.message,'error');}
+ finally{btn.disabled=false;}
+};
+$('#saveLink').onclick=async()=>{
+ const url=$('#shortener').value.trim();
+ if(!/^https?:\/\//i.test(url)){statusMsg('Informe um link válido começando com https:// ou http://.','error');return;}
+ const btn=$('#saveLink');btn.disabled=true;
+ try{await set(ref(db,'settings/shortenerUrl'),url);statusMsg('Link de resgate salvo com sucesso.','success');}
+ catch(e){statusMsg('Erro ao salvar o link: '+e.message,'error');}
+ finally{btn.disabled=false;}
+};
+$('#txtFile').onchange=async e=>{const f=e.target.files?.[0];if(!f)return;try{$('#keysInput').value=(await f.text()).replace(/^\uFEFF/,'');$('#fileName').textContent=f.name;statusMsg('Arquivo carregado: '+f.name,'success');}catch(err){statusMsg('Não foi possível ler o arquivo selecionado.','error');}};
+$('#clearInput').onclick=()=>{$('#keysInput').value='';$('#txtFile').value='';$('#fileName').textContent='Clique para escolher um arquivo .txt';clearStatus();};
+$('#addKeys').onclick=async()=>{
+ const lines=[...new Set($('#keysInput').value.split(/\r?\n/).map(s=>s.trim()).filter(Boolean))];
+ if(!lines.length){statusMsg('Selecione um TXT ou cole pelo menos uma Key.','error');return;}
+ const btn=$('#addKeys');btn.disabled=true;statusMsg('Importando '+lines.length.toLocaleString('pt-BR')+' Keys...');
+ try{
+  const snap=await get(ref(db,'keys')),existing=snap.val()||{},patch={};
+  const existingIds=new Set(Object.keys(existing));let added=0,duplicates=0;const stamp=Date.now();
+  for(const key of lines){const id=keyId(key);if(existingIds.has(id)){duplicates++;continue;}existingIds.add(id);patch['keys/'+id]={key,status:'available',redeemed:false,createdAt:stamp};added++;}
+  if(added)await update(ref(db),patch);
+  $('#keysInput').value='';$('#txtFile').value='';$('#fileName').textContent='Clique para escolher um arquivo .txt';
+  statusMsg(`Importação concluída: ${added.toLocaleString('pt-BR')} Keys adicionadas e ${duplicates.toLocaleString('pt-BR')} duplicadas ignoradas.`,'success');
+ }catch(e){statusMsg('Erro ao importar: '+e.message+'. Confira a URL e as regras do Firebase.','error');}
+ finally{btn.disabled=false;}
+};
+function renderList(){
+ const term=$('#search').value.trim().toLocaleLowerCase('pt-BR');
+ // O estoque exibe exclusivamente Keys que o site público considera disponíveis.
+ // Registros antigos já resgatados podem continuar no Firebase, mas nunca aparecem nesta lista.
+ let entries=Object.entries(keyData).filter(([id,v])=>isAvailable(v)&&String(v?.key??id).toLocaleLowerCase('pt-BR').includes(term));
+ entries.sort((a,b)=>(Number(b[1]?.createdAt)||0)-(Number(a[1]?.createdAt)||0));
+ const availableCount=Object.values(keyData).filter(isAvailable).length;
+ $('#available').textContent=fixedModeActive()?'∞':availableCount.toLocaleString('pt-BR');
+ $('#availableFoot').textContent=fixedModeActive()?'Key fixa disponível sem limite de resgates':'Prontas para serem resgatadas';
+ $('#total').textContent=Object.values(keyData).filter(v=>!isAvailable(v)).length.toLocaleString('pt-BR');
+ $('#listInfo').textContent=fixedModeActive()?`Key fixa ativa: todos recebem a mesma Key. Estoque normal preservado: ${availableCount.toLocaleString('pt-BR')} Keys.`:`Exibindo ${Math.min(displayed,entries.length).toLocaleString('pt-BR')} de ${entries.length.toLocaleString('pt-BR')} Keys disponíveis${term?' encontradas':''}.`;
+ const box=$('#keyList');box.replaceChildren();
+ if(!entries.length){const empty=document.createElement('div');empty.className='empty-state';const ico=document.createElement('div');ico.className='empty-icon';ico.textContent=term?'⌕':'◇';const title=document.createElement('strong');title.textContent=term?'Nenhuma Key encontrada':'Nenhuma Key nesta lista';const desc=document.createElement('span');desc.textContent=term?'Tente pesquisar por outro código.':'Não há Keys disponíveis no momento. Importe novas Keys ou aguarde novos registros.';empty.append(ico,title,desc);box.append(empty);}
+ for(const [id,v] of entries.slice(0,displayed)){
+  const row=document.createElement('div');row.className='key-row';
+  const symbol=document.createElement('div');symbol.className='key-symbol';symbol.textContent='◇';
+  const main=document.createElement('div');main.className='key-main';
+  const code=document.createElement('div');code.className='key-code';code.textContent=String(v?.key??id);
+  const meta=document.createElement('div');meta.className='key-meta';
+  const pill=document.createElement('span');pill.className='pill';pill.textContent='Disponível';
+  const date=document.createElement('span');date.textContent='Adicionada: '+formatDate(v?.createdAt);meta.append(pill,date);main.append(code,meta);
+  const actions=document.createElement('div');actions.className='row-actions';
+  const copy=document.createElement('button');copy.className='icon-btn';copy.type='button';copy.title='Copiar Key';copy.setAttribute('aria-label','Copiar Key '+String(v?.key??id));copy.textContent='▢';copy.onclick=async()=>{try{await navigator.clipboard.writeText(String(v?.key??id));statusMsg('Key copiada para a área de transferência.','success');}catch(e){statusMsg('Não foi possível copiar automaticamente. Selecione o código e copie manualmente.','error');}};
+  const del=document.createElement('button');del.className='icon-btn delete';del.type='button';del.title='Remover Key';del.setAttribute('aria-label','Remover Key '+String(v?.key??id));del.textContent='×';del.onclick=async()=>{if(!confirm('Remover esta Key do Firebase? Esta ação não pode ser desfeita.'))return;del.disabled=true;try{await remove(ref(db,'keys/'+id));statusMsg('Key removida do Firebase. A lista foi sincronizada.','success');}catch(e){statusMsg('Erro ao remover a Key: '+e.message,'error');}finally{del.disabled=false;}};
+  actions.append(copy,del);row.append(symbol,main,actions);box.append(row);
+ }
+ $('#loadMore').hidden=displayed>=entries.length;
+ $('#removeAll').disabled=Object.keys(keyData).length===0;
+}
+onValue(ref(db,'keys'),snap=>{keyData=snap.val()||{};if(!hasLoaded){displayed=PAGE;hasLoaded=true;}renderList();},e=>statusMsg('Falha ao ler Keys: '+e.message,'error'));
+$('#search').oninput=()=>{displayed=PAGE;renderList();};
+$('#loadMore').onclick=()=>{displayed+=PAGE;renderList();};
+$('#refresh').onclick=async()=>{const btn=$('#refresh');btn.disabled=true;try{const s=await get(ref(db,'keys'));keyData=s.val()||{};displayed=PAGE;renderList();statusMsg('Lista consultada novamente.','success');}catch(e){statusMsg('Erro ao atualizar: '+e.message,'error');}finally{btn.disabled=false;}};
+$('#removeAll').onclick=async()=>{
+ if(!Object.keys(keyData).length){statusMsg('Não há Keys para remover.');return;}
+ if(!confirm('ATENÇÃO: deseja apagar TODAS as Keys do Firebase? Esta ação não pode ser desfeita.'))return;
+ if(prompt('Para confirmar, digite REMOVER TODAS')!=='REMOVER TODAS'){statusMsg('Ação cancelada.');return;}
+ const btn=$('#removeAll');btn.disabled=true;statusMsg('Removendo todas as Keys...');
+ try{await remove(ref(db,'keys'));statusMsg('Todas as Keys foram removidas do Firebase.','success');}
+ catch(e){statusMsg('Erro ao remover todas as Keys: '+e.message+'. Confira as regras e permissões do Firebase.','error');}
+ finally{btn.disabled=Object.keys(keyData).length===0;}
+};
+$('#year').textContent=String(new Date().getFullYear());
+loadLink();
+</script>
+</body>
+</html>

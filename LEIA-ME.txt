@@ -1,0 +1,25 @@
+GOLDCHEATS — PAINEL ADMINISTRATIVO
+
+RECURSOS
+- Painel responsivo com identidade visual preta e dourada.
+- Indicador de conexão com o Firebase e contadores de Keys.
+- Importação em lote por arquivo TXT ou texto colado, com deduplicação.
+- Busca, cópia e remoção individual de Keys disponíveis.
+- Configuração do link de resgate do Alpha Rede.
+- Opção de Key fixa, com disponibilidade ilimitada enquanto estiver ativada.
+- Estoque sincronizado em tempo real com o site público.
+
+ARQUIVOS
+- index.html: interface e funções do painel.
+- firebase-config.js: configuração do Firebase.
+- firebase-realtime-rules.json: regras de exemplo para o Realtime Database.
+- goldcheats-logo.jpg: logo utilizada no painel e no ícone da página.
+
+FIREBASE
+Realtime Database configurado: https://goldcheats-gerador-default-rtdb.firebaseio.com
+O mesmo arquivo de configuração deve ser usado pelo Painel ADM e pelo site de resgate.
+
+Atenção: somente a databaseURL foi substituída. apiKey, authDomain, projectId e appId foram mantidos do ZIP original. Se o banco informado pertencer a outro projeto Firebase, atualize também esses quatro campos com os dados do app Web desse mesmo projeto, em Configurações do projeto > Seus apps.
+
+SEGURANÇA
+As regras incluídas permitem leitura e escrita públicas, e o painel não possui login administrativo. Não publique em produção com essas permissões. Configure Firebase Authentication e regras restritas ou transfira operações administrativas para um backend confiável.
